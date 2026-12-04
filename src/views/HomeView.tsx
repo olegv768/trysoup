@@ -4,6 +4,7 @@ import { filterProjects, type ProjectFilter } from '../data/filter';
 import { Layout } from '../components/Layout';
 import { Paragraphs } from '../components/Text';
 import { countLine } from '../data/count-line';
+import { companyLine } from '../data/project-text';
 import { ProjectPlatform } from '../components/ProjectPlatform';
 import { ProjectIndex } from '../components/ProjectIndex';
 import { Finder } from '../components/Finder';
@@ -24,6 +25,7 @@ export function HomeView({ site, returnTo, filter, onFilter }: HomeViewProps) {
   const { company, projects } = site;
   const visible = filterProjects(projects, filter);
   const headline = company.tagline ?? company.name;
+  const intro = companyLine(company, headline);
 
   // Arriving from a project page: go where the visitor asked (the list, the About band),
   // or else back to the card they left from.
@@ -43,9 +45,17 @@ export function HomeView({ site, returnTo, filter, onFilter }: HomeViewProps) {
     <Layout company={company}>
       <section class="hero" aria-labelledby="hero-title">
         <div class="container hero__grid">
-          <h1 id="hero-title" dir="auto" class={`hero__title ${headlineClass(headline)}`}>
-            {headline}
-          </h1>
+          <div class="hero__head">
+            <h1 id="hero-title" dir="auto" class={`hero__title ${headlineClass(headline)}`}>
+              {headline}
+            </h1>
+            {/* What the company does in plain words, before anything else is read. */}
+            {intro && (
+              <p dir="auto" class="hero__about">
+                {intro}
+              </p>
+            )}
+          </div>
           <div class="hero__aside">
             {/* An interface sentence, so it reads left to right; the name inside keeps its own direction. */}
             <p class="lead hero__lead" dir="ltr">

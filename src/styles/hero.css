@@ -33,6 +33,19 @@
   .hero__title {
     margin: 0;
   }
+  .hero__head {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+  .hero__about {
+    max-width: 52ch;
+    margin: 0;
+    color: var(--color-ink-2);
+    font-size: var(--text-lead);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
   .hero__aside {
     display: flex;
     flex-direction: column;
