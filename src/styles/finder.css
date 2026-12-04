@@ -45,6 +45,8 @@
     color: var(--color-ink);
     outline: 2px solid transparent;
     outline-offset: -3px;
+    /* Text too long for the field ends in an ellipsis, not mid-letter. */
+    text-overflow: ellipsis;
   }
   /* An ink ring on fields: an orange one around an input would read as an error. */
   .input:focus-visible {
@@ -56,6 +58,20 @@
   }
   .input::placeholder {
     color: var(--color-muted);
+  }
+  /* On a phone (up to 480 px) a little less room around the text and the body size iOS needs to
+     keep from zooming in, so the search hint fits whole from 360 px up. */
+  @media (max-width: 30rem) {
+    .input {
+      padding-inline: var(--space-sm);
+      font-size: 1rem;
+    }
+    .input-icon svg {
+      left: var(--space-sm);
+    }
+    .input-icon .input {
+      padding-left: calc(var(--space-sm) + 26px);
+    }
   }
   /* The Kind choice: the browser's own select, drawn as a field with a small chevron. Where the
      browser lets the open list be styled too (appearance: base-select), it opens as a panel

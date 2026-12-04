@@ -320,6 +320,12 @@
     object-fit: contain;
     border-radius: 8px;
   }
+  /* Still loading: out of the way and unseen, the part shows in its place. */
+  .emblem--image[data-state='wait'] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 
 /* Typography: kerning and ligatures everywhere, headings set tight and even, reading text a little

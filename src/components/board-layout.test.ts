@@ -17,13 +17,18 @@ const soup = projects([
 describe('layOut', () => {
   const board = layOut(soup)!;
 
-  it('puts memory in first, then the processor, then the chips', () => {
+  it('draws memory, the processor, then the chips', () => {
     expect(board.placed.map((p) => [p.project.id, p.kind])).toEqual([
       ['wall', 'ram'],
       ['cli', 'cpu'],
       ['layers', 'chip'],
       ['zero', 'draft'],
     ]);
+  });
+
+  it('seats the parts front to back and the memory last, so none waits over one already in', () => {
+    const order = [...board.placed].sort((a, b) => a.k - b.k).map((p) => p.project.id);
+    expect(order).toEqual(['layers', 'zero', 'cli', 'wall']);
   });
 
   it('draws each project as the part the catalogue shows for it', () => {

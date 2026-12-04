@@ -38,7 +38,7 @@ export interface Placed {
   project: Project;
   tone: StatusTone;
   kind: PartKind;
-  /** Place in the order the parts go in: memory first, then the processor, then the chips. */
+  /** Place in the order the parts go in: front to back, the memory last. */
   k: number;
   /** Where its piece stands (x, y) and the centre of its place (cx, cy). */
   x: number;
@@ -117,47 +117,49 @@ export function layOut(projects: Project[]) {
   const startX = sticks ? SLOT_X + sticks * SLOT_STEP + 0.75 : 0.6;
   const deckW = startX - 0.6 + cols * PITCH + 0.2;
 
-  // The order they go in, and each one's share of the scroll.
-  const total = sticks + n;
-  // One after another, each with a share of its own, so each project's caption stays up for all of it.
-  const d = INSERT_SPAN / total;
-  const when = (k: number) => ({ a: INSERT_FROM + k * d, d });
-
-  const placed: Placed[] = [
+  // Where each part stands: the memory in its slots along the input edge, the rest in a grid.
+  const spots: Omit<Placed, 'k' | 'a' | 'd'>[] = [
     ...plan.ram.map((project, i) => ({
       project,
       tone: statusInfo(project.status).tone,
       kind: 'ram' as const,
-      k: i,
       x: SLOT_X + i * SLOT_STEP,
       y: 0.45,
       cx: SLOT_X + i * SLOT_STEP + SLOT_W / 2,
       cy: deckD / 2,
       y0: 0.45,
       y1: deckD - 0.45,
-      ...when(i),
     })),
     ...plan.parts.map((project, j) => {
-      const tone = statusInfo(project.status).tone;
       const kind = partKind(project, plan);
       const side = kind === 'cpu' ? CPU_SIDE : CHIP_SIDE;
       const cx = startX + (j % cols) * PITCH + 0.8;
       const cy = 0.6 + Math.floor(j / cols) * PITCH + 0.8;
       return {
         project,
-        tone,
+        tone: statusInfo(project.status).tone,
         kind,
-        k: sticks + j,
         x: cx - side / 2,
         y: cy - side / 2,
         cx,
         cy,
         y0: 0,
         y1: 0,
-        ...when(sticks + j),
       };
     }),
   ];
+
+  // The order they go in: front to back, the memory last. On screen a part waiting above its place
+  // hangs over the places behind it (and a stick stands behind the chips beside it), so a part that
+  // waits is never drawn over one already in. One after another, each with a share of the scroll of
+  // its own, so each project's caption stays up for all of it.
+  const depth = (p: (typeof spots)[number]) => p.cx + p.cy;
+  const order = [...spots].sort((p, q) => Number(p.kind === 'ram') - Number(q.kind === 'ram') || depth(q) - depth(p));
+  const d = INSERT_SPAN / spots.length;
+  const placed: Placed[] = spots.map((spot) => {
+    const k = order.indexOf(spot);
+    return { ...spot, k, a: INSERT_FROM + k * d, d };
+  });
   const cpu = placed.find((p) => p.kind === 'cpu')!;
   const byId = new Map(placed.map((p) => [p.project.id, p]));
   const works = (tone: StatusTone) => tone === 'ready' || tone === 'beta';
