@@ -22,7 +22,7 @@ describe('layOut', () => {
       ['wall', 'ram'],
       ['cli', 'cpu'],
       ['layers', 'chip'],
-      ['zero', 'socket'],
+      ['zero', 'draft'],
     ]);
   });
 
@@ -70,9 +70,9 @@ describe('rise', () => {
     expect(rise(chip.a + chip.d, chip)).toBeCloseTo(0);
   });
 
-  it('keeps a chip still being built floating over its pads', () => {
-    const socket = board.placed.find((p) => p.kind === 'socket')!;
-    expect(rise(1, socket)).toBeCloseTo(0.42);
+  it('seats a chip still being built like any other', () => {
+    const draft = board.placed.find((p) => p.kind === 'draft')!;
+    expect(rise(1, draft)).toBeCloseTo(0);
   });
 });
 

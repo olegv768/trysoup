@@ -78,6 +78,6 @@ describe('partKind', () => {
       { id: 'd', name: 'D', status: 'archived' },
     ]);
     const plan = planBoard(list);
-    expect(list.map((p) => partKind(p, plan))).toEqual(['cpu', 'ram', 'socket', 'chip']);
+    expect(list.map((p) => partKind(p, plan))).toEqual(['cpu', 'ram', 'draft', 'chip']);
   });
 });

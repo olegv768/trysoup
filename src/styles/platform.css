@@ -151,7 +151,7 @@
   }
   .pin {
     fill: var(--gold);
-    opacity: 0.75;
+    opacity: 0.4;
   }
   .lever {
     fill: none;
@@ -164,11 +164,17 @@
     fill: none;
     stroke: var(--silk);
     stroke-width: 1;
+    opacity: 0.6;
   }
   .pads {
     fill: none;
     stroke: oklch(76% 0.01 80);
     stroke-width: 2.4;
+    opacity: 0.75;
+  }
+  .board__light {
+    fill: url(#platform-board-light);
+    pointer-events: none;
   }
   .groove {
     fill: oklch(6% 0 0);
@@ -227,12 +233,12 @@
   }
   .trace__line {
     stroke: var(--copper);
-    stroke-width: 1.3;
+    stroke-width: 1.7;
     opacity: 0.6;
   }
   .trace__lit {
     stroke: color-mix(in oklab, var(--gold) 70%, var(--tone));
-    stroke-width: 1.5;
+    stroke-width: 1.9;
     stroke-dasharray: 100;
     stroke-dashoffset: 100;
     transition: stroke-dashoffset 0.9s var(--ease-out);
@@ -255,16 +261,12 @@
   }
 
   /* The scroll scene: each part comes down over its own share of the scroll, eased, with its shadow
-     growing under it; a chip still being built stops short and keeps floating over its pads. */
+     growing under it. */
   .part,
   .part-shadow,
   .latch-move {
     --t: clamp(0, (var(--s, 1) - var(--a, 0)) / var(--d, 1), 1);
     --rise: calc((1 - var(--t)) * (1 - var(--t)));
-  }
-  .part[data-kind='socket'],
-  .part-shadow[data-kind='socket'] {
-    --rise: max(0.42, calc((1 - var(--t)) * (1 - var(--t))));
   }
   .part {
     transform: translateY(calc(var(--rise) * var(--lift) * -1px));
@@ -284,14 +286,22 @@
   .latch-move[data-end='near'] {
     transform: translate(calc(var(--rise) * -7px), calc(var(--rise) * -3px));
   }
-  .part[data-kind='socket'] .m-chip > * {
-    fill-opacity: 0.12;
-    stroke: color-mix(in oklab, var(--tone) 70%, white);
+  /* Still being built: the chip goes in like the others but is see-through, its edges dashed in
+     its status colour, the pads under it showing: in its place, not finished. */
+  .part[data-kind='draft'] .m-chip > * {
+    fill: color-mix(in oklab, var(--tone) 24%, transparent);
+    stroke: color-mix(in oklab, var(--tone) 80%, white);
+    stroke-width: 1;
     stroke-dasharray: 4 3;
   }
-  .part[data-kind='socket'] .legs,
-  .part[data-kind='socket'] .sheen {
-    opacity: 0.35;
+  .part[data-kind='draft'] .legs {
+    opacity: 0.45;
+  }
+  .part[data-kind='draft'] .sheen {
+    opacity: 0.12;
+  }
+  .part[data-kind='draft'] .pin-dot {
+    display: none;
   }
   .part[data-tone='archived'] {
     opacity: 0.6;

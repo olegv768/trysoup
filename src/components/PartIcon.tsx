@@ -94,10 +94,12 @@ export function PartIcon({ kind, tone, letter }: { kind: PartKind; tone: StatusT
           <Letter point={[1.15, 1.15, 0.36]} letter={letter} size={12} />
         </>
       )}
-      {kind === 'socket' && (
+      {kind === 'draft' && (
         <>
           <polygon class="icon-pads" points={poly(square(0, 0, 2.3, 2.3))} />
-          <IconBox x={0.25} y={0.25} w={1.8} d={1.8} h={0.28} z={0.75} m="chip" />
+          <path class="legs" d={legs(0.15, 0.15, 2, 0)} />
+          <IconBox x={0.15} y={0.15} w={2} d={2} h={0.32} z={0.04} m="chip" />
+          <Letter point={[1.15, 1.15, 0.36]} letter={letter} size={12} />
         </>
       )}
       {kind === 'ram' && (

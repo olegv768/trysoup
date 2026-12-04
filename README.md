@@ -74,8 +74,8 @@ project is for and which ones they can use today. Engineers find install command
 
 **Main decisions.**
 - Projects are grouped by what a visitor can do today: ready, beta, being built, other, archived. The first screen draws
-  them as parts of one motherboard, chosen by data (featured: processor; security: memory; unfinished: empty
-  socket); scrolling seats each part, then the board lights in status colours.
+  them as parts of one motherboard, chosen by data (featured: processor; security: memory; unfinished: see-through
+  chip); scrolling seats each part, then the board lights in status colours.
 - Light and dark themes, one accent for actions, one colour per status, motion that can be paused and stops under
   reduced motion.
 - Home cards shorten only unusually long texts, so 40 projects stay scannable; each project page shows every field.

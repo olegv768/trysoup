@@ -267,10 +267,10 @@
   .row:hover .emblem {
     transform: translateY(-3px);
   }
-  /* Still being built: the chip floats as an outline over its pads. */
-  .emblem[data-kind='socket'] .m-chip > * {
-    fill-opacity: 0.1;
-    stroke: color-mix(in oklab, var(--tone) 75%, var(--color-ink));
+  /* Still being built: the chip in its place, see-through, its edges dashed in its status colour. */
+  .emblem[data-kind='draft'] .m-chip > * {
+    fill: color-mix(in oklab, var(--tone) 22%, transparent);
+    stroke: color-mix(in oklab, var(--tone) 80%, var(--color-ink));
     stroke-width: 1;
     stroke-dasharray: 3 2;
   }

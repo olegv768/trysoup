@@ -6,10 +6,10 @@ import { GROUP_ORDER, statusInfo } from './status';
  * read from its data, never from its name, so any company's site.json builds a board:
  * - the processor: the project the company features, if it works today, else the most usable one;
  * - memory sticks: projects whose kind is security (in any case), standing in their slots;
- * - an empty socket: a project still being built, its chip not yet seated;
+ * - a see-through chip: a project still being built, in its place but not finished;
  * - a chip: any other project.
  */
-export type PartKind = 'cpu' | 'ram' | 'chip' | 'socket';
+export type PartKind = 'cpu' | 'ram' | 'chip' | 'draft';
 
 /** At most this many parts stand on the board besides the memory; the rest are counted under it. */
 export const MAX_PARTS = 6;
@@ -76,5 +76,5 @@ export function planBoard(projects: Project[]): BoardPlan {
 export function partKind(project: Project, plan: BoardPlan): PartKind {
   if (project === plan.cpu) return 'cpu';
   if (isRam(project) && plan.ram.length > 0) return 'ram';
-  return statusInfo(project.status).tone === 'building' ? 'socket' : 'chip';
+  return statusInfo(project.status).tone === 'building' ? 'draft' : 'chip';
 }

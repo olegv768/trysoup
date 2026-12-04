@@ -178,6 +178,12 @@ export function ProjectPlatform({ projects }: { projects: Project[] }) {
                 <stop offset="0.7" stop-color="white" stop-opacity="0.18" />
                 <stop offset="1" stop-color="white" stop-opacity="0" />
               </linearGradient>
+              {/* Light falling on the board from the top left, as in a studio shot. */}
+              <radialGradient id="platform-board-light" cx="0.3" cy="0.15" r="0.9">
+                <stop offset="0" stop-color="white" stop-opacity="0.14" />
+                <stop offset="0.6" stop-color="white" stop-opacity="0.03" />
+                <stop offset="1" stop-color="white" stop-opacity="0" />
+              </radialGradient>
               <filter id="platform-soft" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="8" />
               </filter>
@@ -204,6 +210,7 @@ export function ProjectPlatform({ projects }: { projects: Project[] }) {
               {/* The board: its edge, its top, the holes it is screwed down by. */}
               <g class="board">
                 <Box x={0} y={0} w={deckW} d={deckD} h={0.2} z={-0.2} m="pcb" />
+                <polygon class="board__light" points={poly(square(0, 0, deckW, deckD))} />
                 <path
                   class="board__edge"
                   d={line([
@@ -234,7 +241,7 @@ export function ProjectPlatform({ projects }: { projects: Project[] }) {
               {placed.map((p) => (
                 <g key={`place-${p.project.id}`} class="place" data-tone={p.tone} data-kind={p.kind}>
                   {p.kind === 'cpu' && <CpuSocket x={p.x} y={p.y} />}
-                  {(p.kind === 'chip' || p.kind === 'socket') && <Pads x={p.x} y={p.y} />}
+                  {(p.kind === 'chip' || p.kind === 'draft') && <Pads x={p.x} y={p.y} />}
                   {p.kind === 'ram' && <SlotBack x={p.x} y0={p.y0} y1={p.y1} />}
                   {p.kind === 'ram' && (
                     <g class="latch-move" data-end="far" style={timing(p)}>
@@ -244,12 +251,10 @@ export function ProjectPlatform({ projects }: { projects: Project[] }) {
                   {p.kind !== 'ram' && (
                     <polygon class="underglow" points={poly(square(p.cx - 1.05, p.cy - 1.05, 2.1, 2.1))} />
                   )}
-                  {p.kind !== 'socket' && (
-                    <Led
-                      x={p.kind === 'ram' ? p.x + SLOT_W + 0.12 : p.cx + 1.1}
-                      y={p.kind === 'ram' ? p.y1 - 0.1 : p.cy + 0.45}
-                    />
-                  )}
+                  <Led
+                    x={p.kind === 'ram' ? p.x + SLOT_W + 0.12 : p.cx + 1.1}
+                    y={p.kind === 'ram' ? p.y1 - 0.1 : p.cy + 0.45}
+                  />
                 </g>
               ))}
 
@@ -281,7 +286,7 @@ export function ProjectPlatform({ projects }: { projects: Project[] }) {
                   <g class="part__in">
                     <g class="part__bob">
                       {p.kind === 'cpu' && <Cpu x={p.x} y={p.y} />}
-                      {(p.kind === 'chip' || p.kind === 'socket') && (
+                      {(p.kind === 'chip' || p.kind === 'draft') && (
                         <Chip x={p.x} y={p.y} letter={initial(p.project.name)} />
                       )}
                       {p.kind === 'ram' && <Stick x={p.x} y0={p.y0} y1={p.y1} />}

@@ -17,9 +17,9 @@ const PITCH = 2.7;
 const SLOT_X = 0.45;
 const SLOT_STEP = 0.62;
 /** How high a part floats above its place before it is seated, in pixels. */
-export const LIFT: Record<PartKind, number> = { ram: 150, cpu: 120, chip: 88, socket: 88 };
+export const LIFT: Record<PartKind, number> = { ram: 150, cpu: 120, chip: 88, draft: 88 };
 /** Height of each part's top face once seated, where its callout points. */
-const TOP: Record<PartKind, number> = { ram: STICK_H + 0.14, cpu: 0.31, chip: 0.19, socket: 0.19 };
+const TOP: Record<PartKind, number> = { ram: STICK_H + 0.14, cpu: 0.31, chip: 0.19, draft: 0.19 };
 /** Longest name and status line a callout shows before it is shortened (the status is set smaller);
     the full text is in the catalogue below. */
 const LABEL_CHARS = 24;
@@ -173,14 +173,14 @@ export function layOut(projects: Project[]) {
           [from, cpu.cy],
           [cpu.cx, cpu.cy],
         ],
-        4,
-        0.12,
+        3,
+        0.15,
       );
       return [{ key: p.project.id, tone: p.tone, pulse: works(p.tone), lines }];
     }
     const parent = p.project.parent ? byId.get(p.project.parent) : undefined;
     const source = parent && parent.kind !== 'ram' && parent !== p ? parent : cpu;
-    const lines = bus(route(source.cx, source.cy, p.cx, p.cy), 3, 0.13);
+    const lines = bus(route(source.cx, source.cy, p.cx, p.cy), 2, 0.17);
     return [{ key: p.project.id, tone: p.tone, pulse: works(p.tone), lines }];
   });
 
@@ -210,11 +210,11 @@ export function layOut(projects: Project[]) {
 
   // The picture's frame: the board, the parts as high as they float, and the callouts beside it.
   // Where the callouts are hidden (a phone, a tablet) the board alone fills it; where nothing
-  // moves the parts stand in their places, and only a chip still being built floats.
+  // moves the parts stand in their places.
   const frame = ({ labels, floating }: { labels: boolean; floating: boolean }) => {
     const ys = [
       ...corners.map(([, y]) => y),
-      ...anchors.map(({ p, point }) => point[1] - LIFT[p.kind] * (floating ? 1 : rise(1, p)) - 30),
+      ...anchors.map(({ p, point }) => point[1] - (floating ? LIFT[p.kind] : 0) - 30),
       ...(labels ? callouts.map(({ y }) => y) : []),
     ];
     const top = Math.min(...ys) - (labels ? 30 : 20);
@@ -226,11 +226,10 @@ export function layOut(projects: Project[]) {
 }
 
 /** How far a part still floats above its place at scene progress `s`: 1 up high, 0 seated
-    (the same easing as platform.css). A chip still being built never comes all the way down. */
+    (the same easing as platform.css). */
 export function rise(s: number, p: Placed): number {
   const t = clamp((s - p.a) / p.d);
-  const r = (1 - t) * (1 - t);
-  return p.kind === 'socket' ? Math.max(0.42, r) : r;
+  return (1 - t) * (1 - t);
 }
 
 export type Board = NonNullable<ReturnType<typeof layOut>>;
