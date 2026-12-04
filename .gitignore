@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist.zip
+.check/
+test-results/
+playwright-report/
+*.log
+.stress-dist/
+.preview/

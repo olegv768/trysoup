@@ -1,0 +1,18 @@
+/* Tailwind's reset and theme layer only (no generated utility classes: every class is written here),
+   the design tokens (light and dark), the base rules, then one file per part of the page. */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import './styles/tokens.css';
+@import './styles/base.css' layer(base);
+@import './styles/chrome.css';
+@import './styles/controls.css';
+@import './styles/stationery.css';
+@import './styles/status.css';
+@import './styles/hero.css';
+@import './styles/platform.css';
+@import './styles/finder.css';
+@import './styles/catalogue.css';
+@import './styles/band.css';
+@import './styles/project.css';
+@import './styles/finish.css';

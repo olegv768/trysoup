@@ -1,0 +1,193 @@
+/* Chrome: skip link, header with the mode switch, footer. */
+@layer components {
+  .skip {
+    position: absolute;
+    left: var(--space-md);
+    top: calc(-1 * var(--space-3xl));
+    z-index: var(--z-toast);
+    padding: var(--space-xs) var(--space-md);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .skip:focus-visible {
+    top: var(--space-md);
+  }
+
+  /* Stays at the top while the page scrolls, letting the page show through a frosted strip. */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky-nav);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    background: color-mix(in oklab, var(--color-paper) 94%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    min-height: 64px;
+  }
+  /* The company name from the data, after the site's mark (SiteMark): its only logo. */
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-width: 0;
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    text-decoration: none;
+  }
+  .wordmark__mark {
+    flex: none;
+    width: 30px;
+    height: 30px;
+    filter: drop-shadow(0 1px 2px oklch(25% 0.02 60 / 0.25));
+  }
+  .wordmark__name {
+    min-width: 0;
+  }
+  /* On a phone the name is set a step smaller, so a long one takes two lines, not four. */
+  @media (max-width: 40rem) {
+    .wordmark {
+      font-size: var(--text-md);
+      line-height: 1.2;
+    }
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-shrink: 0;
+  }
+  /* The one orange control in the header. */
+  .site-nav__cta {
+    min-height: 40px;
+    margin-inline-start: var(--space-xs);
+  }
+  .site-nav__link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: var(--space-sm);
+    border: 0;
+    background: none;
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color var(--dur-micro) var(--ease-out);
+  }
+  .site-nav__link:hover {
+    color: var(--color-ink);
+  }
+  .mode-switch {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: var(--radius-input);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .mode-switch:hover {
+    background: var(--color-paper-2);
+  }
+  .mode-switch:active {
+    background: var(--color-paper-3);
+  }
+  @media (max-width: 40rem) {
+    .site-nav__link--wide {
+      display: none;
+    }
+  }
+
+  /* The footer ends the page with the company name set very large over an orange glow. */
+  .site-footer {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--space-3xl) var(--space-2xl);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .site-footer::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(60% 90% at 50% 120%, var(--glow), transparent 70%);
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+  .site-footer__mast {
+    font-size: clamp(2.75rem, 7vw + 1rem, 8rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+    max-width: 16ch;
+    overflow-wrap: break-word;
+  }
+  /* It rises into place as it scrolls into view, where the browser supports scroll timelines. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .site-footer__mast {
+        animation: mast-rise linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+      /* The glow under the name grows as the footer comes into view. */
+      .site-footer::before {
+        animation: footer-glow linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 100%;
+      }
+    }
+  }
+  .site-footer__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--space-xl) var(--gap-columns);
+  }
+  .site-footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    min-width: 0;
+  }
+}
+
+/* Moving between the list and a project: the new page fades in, so the change of page reads
+   as one. Pure CSS (main is a new element on every page), and off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter {
+    animation: page-in var(--dur-short) var(--ease-out);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+/* A short fixed rise: a long name on two lines never slides over the text below it. */
+@keyframes footer-glow {
+  from {
+    opacity: 0.2;
+    transform: scaleY(0.4);
+  }
+}
+@keyframes mast-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

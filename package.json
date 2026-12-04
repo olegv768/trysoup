@@ -1,0 +1,38 @@
+{
+  "name": "trysoup",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "node scripts/serve.mjs dist",
+    "test": "vitest run",
+    "check": "npm run build && playwright test",
+    "check:browsers": "node scripts/check-browsers.mjs",
+    "zip": "node scripts/zip.mjs",
+    "release": "npm run build && npm run zip",
+    "gen:data": "node scripts/gen-data.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "format": "prettier --write src scripts tests"
+  },
+  "dependencies": {
+    "preact": "^11.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/geist-mono": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "@preact/preset-vite": "^2.10.6",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "fflate": "^0.8.3",
+    "prettier": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,224 @@
+/* Design tokens: the light palette, the dark rendering, the type and spacing scales, the self-hosted faces. */
+
+@font-face {
+  font-family: 'General Sans';
+  src: url('../assets/fonts/GeneralSans-Variable.woff2') format('woff2');
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
+}
+
+@theme static {
+  --text-xs: 0.875rem;
+  --text-sm: 0.9375rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: 1.953rem;
+  --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem);
+  /* Section heads inside a page: a step below the headline, the same on home and project pages. */
+  --text-head: clamp(2rem, 1.2vw + 1.25rem, 2.5rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem);
+  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --color-error: oklch(50% 0.18 27);
+  --color-paper: oklch(97.2% 0.007 75);
+  --color-paper-2: oklch(94.8% 0.009 75);
+  --color-paper-3: oklch(92% 0.011 75);
+  --color-ink: oklch(20% 0.012 60);
+  --color-ink-2: oklch(31% 0.012 60);
+  --color-muted: oklch(43% 0.014 65);
+  --color-rule: oklch(88.5% 0.01 75);
+  --color-rule-2: oklch(81% 0.012 75);
+  --color-accent: oklch(51% 0.17 35);
+  --color-accent-ink: oklch(99% 0.003 80);
+  --color-accent-2: oklch(51% 0.17 35);
+  --color-focus: oklch(51% 0.17 35);
+  --color-cotton: oklch(99.3% 0.003 80);
+  --color-desk: oklch(95.6% 0.008 75);
+  --color-print: oklch(20% 0.012 60);
+  --color-board: oklch(19% 0.012 55);
+  --color-board-type: oklch(96% 0.006 75);
+  --color-board-muted: oklch(78% 0.01 70);
+  /* Text of the "ready to use" mark: green dark enough for 4.5:1 on its tinted pill. */
+  --color-paid: oklch(44% 0.11 150);
+  /* One colour per status, for the dot on every mark. */
+  --color-ready: oklch(58% 0.13 150);
+  --color-beta: oklch(64% 0.14 75);
+  --color-building: oklch(56% 0.13 258);
+  --color-other: oklch(60% 0.09 200);
+  --color-archived: oklch(62% 0.01 75);
+  /* Grid lines on the hero floor. Glow and spotlight are kept as names but set to nothing. */
+  --grid-line: oklch(30% 0.02 60 / 0.07);
+  --glow: transparent;
+  --spot: transparent;
+  /* The terminal stays dark in both themes, like a real one. */
+  --term-bg: oklch(18% 0.01 60);
+  --term-bar: oklch(22% 0.011 60);
+  --term-rule: oklch(30% 0.012 60);
+  --term-ink: oklch(94% 0.008 75);
+  --term-muted: oklch(72% 0.012 70);
+  --term-prompt: oklch(72% 0.15 40);
+  /* The one filled control: the brand orange, dark enough for white text at 4.5:1. */
+  --color-primary: var(--color-accent);
+  --color-primary-ink: var(--color-accent-ink);
+  --font-display: 'General Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-display);
+  --font-outlier: 'Geist Mono', ui-monospace, monospace;
+  --radius-card: 4px;
+  --radius-input: 3px;
+  --radius-pill: 999px;
+  --radius-stock: 4px;
+  --tracking-display: -0.03em;
+}
+
+:root {
+  color-scheme: light;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --container: 1440px;
+  --gutter: 64px;
+  --gap-columns: 32px;
+  --section-gap-s: 120px;
+  --section-gap: 144px;
+  --section-gap-l: 176px;
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-toast: 500;
+  --rule-hair: 1px;
+  --edge-stock: 0 0 0 1px var(--color-rule);
+  --cast-stock: 0 1px 2px rgb(0 0 0 / 0.04);
+  --cast-stock-lift: 0 16px 40px -16px rgb(0 0 0 / 0.18);
+  --press-groove: inset 0 0 0 1px var(--color-rule);
+  --display-weight: 600;
+  --body-weight: 400;
+}
+
+@media (max-width: 60rem) {
+  :root {
+    --gutter: 40px;
+    --section-gap-s: 80px;
+    --section-gap: 96px;
+    --section-gap-l: 120px;
+  }
+}
+
+@media (max-width: 40rem) {
+  :root {
+    --gutter: 20px;
+    --section-gap-s: 56px;
+    --section-gap: 72px;
+    --section-gap-l: 96px;
+    --gap-columns: 16px;
+  }
+}
+
+/* Dark: re-derived from the light values, never inverted. Shadows give way to hairline rings,
+   raised surfaces are lighter than the ground, the hue never moves. The same block is used for an
+   explicit choice and, when none is stored, for the system setting. */
+:root[data-mode='dark'] {
+  color-scheme: dark;
+  --color-paper: oklch(16% 0.01 60);
+  --color-paper-2: oklch(19.5% 0.011 60);
+  --color-paper-3: oklch(23% 0.012 60);
+  --color-ink: oklch(94% 0.008 75);
+  --color-ink-2: oklch(86% 0.009 75);
+  --color-muted: oklch(77% 0.012 70);
+  --color-rule: oklch(29% 0.012 60);
+  --color-rule-2: oklch(37% 0.013 60);
+  --color-accent: oklch(70% 0.15 40);
+  --color-accent-ink: oklch(17% 0.01 50);
+  --color-accent-2: oklch(70% 0.15 40);
+  --color-focus: oklch(70% 0.15 40);
+  --color-cotton: oklch(20.5% 0.011 60);
+  --color-desk: oklch(15% 0.01 60);
+  --color-print: oklch(94% 0.008 75);
+  --color-board: oklch(22% 0.012 55);
+  --color-board-type: oklch(96% 0.006 75);
+  --color-board-muted: oklch(78% 0.01 70);
+  --color-paid: oklch(80% 0.13 150);
+  --color-ready: oklch(72% 0.15 150);
+  --color-beta: oklch(80% 0.14 80);
+  --color-building: oklch(72% 0.12 262);
+  --color-other: oklch(76% 0.1 200);
+  --color-archived: oklch(56% 0.01 70);
+  --grid-line: oklch(90% 0.01 75 / 0.06);
+  --glow: transparent;
+  --spot: transparent;
+  --term-bg: oklch(13% 0.008 60);
+  --term-bar: oklch(17% 0.01 60);
+  --color-primary: oklch(70% 0.15 40);
+  --color-primary-ink: oklch(17% 0.01 50);
+  --edge-stock: inset 0 0 0 1px var(--color-rule);
+  --cast-stock: 0 0 0 0 transparent;
+  --cast-stock-lift: inset 0 0 0 1px var(--color-rule-2);
+  --press-groove: inset 0 0 0 1px var(--color-rule-2);
+  --body-weight: 350;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    color-scheme: dark;
+    --color-paper: oklch(16% 0.01 60);
+    --color-paper-2: oklch(19.5% 0.011 60);
+    --color-paper-3: oklch(23% 0.012 60);
+    --color-ink: oklch(94% 0.008 75);
+    --color-ink-2: oklch(86% 0.009 75);
+    --color-muted: oklch(77% 0.012 70);
+    --color-rule: oklch(29% 0.012 60);
+    --color-rule-2: oklch(37% 0.013 60);
+    --color-accent: oklch(70% 0.15 40);
+    --color-accent-ink: oklch(17% 0.01 50);
+    --color-accent-2: oklch(70% 0.15 40);
+    --color-focus: oklch(70% 0.15 40);
+    --color-cotton: oklch(20.5% 0.011 60);
+    --color-desk: oklch(15% 0.01 60);
+    --color-print: oklch(94% 0.008 75);
+    --color-board: oklch(22% 0.012 55);
+    --color-board-type: oklch(96% 0.006 75);
+    --color-board-muted: oklch(78% 0.01 70);
+    --color-paid: oklch(80% 0.13 150);
+    --color-ready: oklch(72% 0.15 150);
+    --color-beta: oklch(80% 0.14 80);
+    --color-building: oklch(72% 0.12 262);
+    --color-other: oklch(76% 0.1 200);
+    --color-archived: oklch(56% 0.01 70);
+    --grid-line: oklch(90% 0.01 75 / 0.06);
+    --glow: transparent;
+    --spot: transparent;
+    --term-bg: oklch(13% 0.008 60);
+    --term-bar: oklch(17% 0.01 60);
+    --color-primary: oklch(70% 0.15 40);
+    --color-primary-ink: oklch(17% 0.01 50);
+    --edge-stock: inset 0 0 0 1px var(--color-rule);
+    --cast-stock: 0 0 0 0 transparent;
+    --cast-stock-lift: inset 0 0 0 1px var(--color-rule-2);
+    --press-groove: inset 0 0 0 1px var(--color-rule-2);
+    --body-weight: 350;
+  }
+}

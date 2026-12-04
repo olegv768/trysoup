@@ -1,0 +1,12 @@
+{
+  "company": {
+    "name": "Solo Works"
+  },
+  "projects": [
+    {
+      "id": "only-one",
+      "name": "The only project",
+      "status": "released"
+    }
+  ]
+}

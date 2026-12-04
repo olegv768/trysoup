@@ -1,0 +1,64 @@
+/* Home: the About band, the one ink band. */
+@layer components {
+  /* A dark band in both themes: a faint grid, lit orange from one corner. */
+  .band {
+    margin-top: var(--section-gap);
+    padding-block: var(--section-gap-s);
+    border-block: var(--rule-hair) solid color-mix(in oklab, var(--color-board-type) 10%, var(--color-board));
+    background-color: var(--color-board);
+    background-image:
+      radial-gradient(50% 70% at 100% 0%, var(--glow), transparent 70%),
+      linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px);
+    background-size:
+      auto,
+      56px 56px,
+      56px 56px;
+    color: var(--color-board-type);
+  }
+  .band__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-xl) var(--gap-columns);
+  }
+  /* The links run under both columns, three across, so the band has no empty half. */
+  .band__links {
+    grid-column: 1 / -1;
+    margin-top: var(--space-xl);
+  }
+  .band__links .link-rows {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+    column-gap: var(--gap-columns);
+    border-top: 0;
+  }
+  .band__links .link-rows li {
+    border-top: var(--rule-hair) solid;
+    border-bottom: 0;
+  }
+  .band__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    font-size: var(--text-lead);
+    line-height: 1.55;
+  }
+  .band__text p {
+    max-width: 60ch;
+  }
+  .band .link-rows,
+  .band .link-rows li {
+    border-color: color-mix(in oklab, var(--color-board-type) 22%, var(--color-board));
+  }
+  .band .link-rows__kind {
+    color: var(--color-board-muted);
+  }
+  .band a:focus-visible {
+    outline-color: var(--color-board-type);
+  }
+  @media (max-width: 60rem) {
+    .band__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

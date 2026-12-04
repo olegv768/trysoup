@@ -1,0 +1,332 @@
+/* Home: the catalogue, one section per status, as cards or rows. */
+@layer components {
+  .group {
+    padding-block: var(--space-3xl) 0;
+  }
+  .group__head {
+    margin-bottom: var(--space-xl);
+  }
+  /* A step below the headline, so the page reads headline, then sections, then cards. */
+  .group__head h2 {
+    font-size: var(--text-head);
+  }
+  .group__intro {
+    color: var(--color-muted);
+    font-size: var(--text-md);
+    line-height: 1.5;
+    max-width: 60ch;
+  }
+
+  /* One card for every project; cards in a row share its height, "Full details" sits at the foot. */
+  /* Each card as tall as its own text: a short one beside a long one stays short, not an empty box. */
+  .cards {
+    display: grid;
+    align-items: start;
+    gap: var(--gap-columns);
+    list-style: none;
+    padding: 0;
+  }
+  .cards[data-cols='1'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cards[data-cols='2'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards[data-cols='3'] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .cards > li {
+    display: flex;
+    min-width: 0;
+  }
+  @media (max-width: 60rem) {
+    .cards[data-cols='3'] {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 40rem) {
+    .cards[data-cols] {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    width: 100%;
+    min-width: 0;
+    padding: var(--space-xl);
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out);
+  }
+  .card__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    min-width: 0;
+  }
+  .card__summary {
+    max-width: 62ch;
+  }
+  /* Only text far longer than usual stops early, so one such project cannot stretch its row into
+     empty sheets; ordinary texts fit whole, even on a phone. The card opens the project page,
+     which shows every text in full. */
+  .card__summary,
+  .row__summary,
+  .card .status-note,
+  .row .status-note {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5;
+    overflow: hidden;
+    /* A grid or flex parent must not stretch the box past its last line. */
+    align-self: start;
+  }
+  /* The limit leaves room for real summaries at every width (they run to ~10 lines on a phone);
+     only ones far longer than usual are shortened. */
+  .card__summary,
+  .row__summary {
+    -webkit-line-clamp: 15;
+  }
+  @media (max-width: 40rem) {
+    .card__summary,
+    .row__summary {
+      -webkit-line-clamp: 16;
+    }
+  }
+  .card .status-note,
+  .row .status-note {
+    -webkit-line-clamp: 3;
+  }
+  .card__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    color: var(--color-accent);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .card__more svg {
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .card:hover .card__more svg,
+  .row:hover .card__more svg {
+    transform: translateX(3px);
+  }
+  /* A card alone on its row spreads out: what it is on the left, the facts on the right. */
+  .cards[data-cols='1'] .card {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--space-3xl);
+    align-items: start;
+  }
+  .cards[data-cols='1'] .card > .card__meta {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .cards[data-cols='1'] .card > .card__more {
+    grid-column: 1;
+  }
+  @media (max-width: 60rem) {
+    .cards[data-cols='1'] .card {
+      display: flex;
+    }
+  }
+  /* Under the pointer the card lights up orange where the pointer is (see ProjectCard). */
+  .card:hover {
+    background-image: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--spot), transparent 65%);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-accent) 45%, var(--color-rule)),
+      var(--cast-stock-lift);
+  }
+  .card:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+  .card__link {
+    text-decoration: none;
+  }
+  .card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-stock);
+  }
+  .card__link:focus-visible {
+    outline: none;
+  }
+  @media (max-width: 40rem) {
+    .card,
+    .row {
+      padding: var(--space-lg);
+    }
+  }
+
+  /* Rows: one line per project, for what is not ready yet or no longer developed. */
+  /* Rows sit in one panel, divided by hairlines. */
+  .rows {
+    list-style: none;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--radius-stock);
+    background: var(--color-cotton);
+    box-shadow: var(--edge-stock), var(--cast-stock);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    /* The first line as tall as the name, so "Full details" sits right under it. */
+    grid-template-rows: auto 1fr;
+    gap: var(--space-md) var(--gap-columns);
+    padding: var(--space-xl);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+  .row:last-child {
+    border-bottom: 0;
+  }
+  .row:hover {
+    background: var(--color-paper-2);
+  }
+  .row:focus-within {
+    outline: 2px solid var(--color-focus);
+    outline-offset: -2px;
+  }
+  .row__name {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+  /* "Full details" under the name; the text and the facts take both lines of the row beside it. */
+  .row__summary,
+  .row > .card__meta {
+    grid-row: 1 / span 2;
+  }
+  .row > .card__more {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .rows--quiet .row {
+    padding-block: var(--space-lg);
+    color: var(--color-ink-2);
+  }
+  @media (max-width: 60rem) {
+    .row {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: var(--space-sm);
+    }
+    .row__summary,
+    .row > .card__meta,
+    .row > .card__more {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+}
+
+/* The project emblem and the card's type: the name and the emblem share the card's first line,
+   the plain summary is set large enough to read without leaning in. */
+@layer components {
+  /* The emblem sits level with the name's first line, however many lines a long name takes. */
+  .card__head {
+    --first-line: calc(var(--text-title) * 1.15);
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  .card__head .emblem {
+    margin-top: calc((var(--first-line) - 44px) / 2);
+  }
+  .card__head h3 {
+    font-size: var(--text-title);
+    line-height: 1.15;
+  }
+  .card__summary {
+    color: var(--color-ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  .emblem {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    /* The board's materials, for the emblems too. */
+    --gold: oklch(80% 0.12 85);
+    overflow: visible;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  /* A card answers the pointer: its emblem rises a little. */
+  .card:hover .emblem,
+  .row:hover .emblem {
+    transform: translateY(-3px);
+  }
+  /* Still being built: the chip floats as an outline over its pads. */
+  .emblem[data-kind='socket'] .m-chip > * {
+    fill-opacity: 0.1;
+    stroke: color-mix(in oklab, var(--tone) 75%, var(--color-ink));
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+  }
+  .icon-pads {
+    fill: none;
+    stroke: color-mix(in oklab, var(--tone) 45%, var(--color-rule-2));
+    stroke-width: 1;
+  }
+  .emblem .m-bar {
+    opacity: 1;
+  }
+  .emblem .slashes {
+    stroke-width: 1.8;
+  }
+  /* A black chip keeps an edge on a dark card. */
+  .emblem .m-chip > * {
+    stroke: color-mix(in oklab, var(--tone) 45%, var(--color-rule-2));
+    stroke-width: 0.8;
+  }
+  .emblem[data-tone='archived'] {
+    opacity: 0.6;
+  }
+}
+/* Each status group's head: the title and its line on the left, the count set large on the right. */
+@layer components {
+  .group__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-md) var(--space-2xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 2px solid var(--color-ink);
+  }
+  .group__title {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    min-width: 0;
+  }
+  .group__count {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-xs);
+    margin: 0;
+  }
+  .group__count-n {
+    font-family: var(--font-outlier);
+    font-size: clamp(2.5rem, 3vw + 1rem, 4rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: color-mix(in oklab, var(--tone) 75%, var(--color-ink));
+  }
+  .group__count-word {
+    color: var(--color-muted);
+    font-size: var(--text-sm);
+  }
+}

@@ -1,0 +1,549 @@
+/* Finish for every surface below the hero, in the platform's terms: objects that stand on the page
+   (cards, the filter bar, the facts card, feature tiles) cast a soft two-layer shadow and lift
+   a little under the pointer; flat things stay flat. In dark mode depth is a lighter surface and a
+   hairline ring, since shadows vanish on a dark ground. */
+@layer components {
+  :root {
+    --lift: 0 1px 2px oklch(25% 0.02 60 / 0.06), 0 10px 28px -14px oklch(25% 0.02 60 / 0.22);
+    --lift-hover: 0 2px 6px oklch(25% 0.02 60 / 0.08), 0 22px 44px -20px oklch(25% 0.02 60 / 0.32);
+    --surface-ring: 0 0 0 1px var(--color-rule);
+  }
+  :root[data-mode='dark'] {
+    --lift: inset 0 0 0 1px var(--color-rule), inset 0 1px 0 oklch(100% 0 0 / 0.04);
+    --lift-hover: inset 0 0 0 1px var(--color-rule-2), inset 0 1px 0 oklch(100% 0 0 / 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-mode]) {
+      --lift: inset 0 0 0 1px var(--color-rule), inset 0 1px 0 oklch(100% 0 0 / 0.04);
+      --lift-hover: inset 0 0 0 1px var(--color-rule-2), inset 0 1px 0 oklch(100% 0 0 / 0.06);
+    }
+  }
+
+  /* Cards and the rows of the index. */
+  .card {
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: 12px;
+    background: var(--color-cotton);
+    box-shadow: var(--lift);
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out),
+      border-color var(--dur-short) var(--ease-out);
+  }
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-rule-2);
+    box-shadow: var(--lift-hover);
+  }
+  .card__link::after {
+    border-radius: 12px;
+  }
+  .row {
+    border-radius: 10px;
+    transition: background-color var(--dur-short) var(--ease-out);
+  }
+
+  /* The filter bar: one panel that sits on the page, not three loose fields. */
+  .finder__bar {
+    padding: var(--space-lg);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: 14px;
+    background: var(--color-cotton);
+    box-shadow: var(--lift);
+  }
+  .input {
+    border-radius: 8px;
+    transition: border-color var(--dur-micro) var(--ease-out);
+  }
+  .input:hover {
+    border-color: var(--color-ink-2);
+  }
+  .groove {
+    border-radius: 10px;
+  }
+
+  /* Project page: the facts card, the install terminal and the feature tiles share the card's depth. */
+  .record {
+    border-radius: 14px;
+    box-shadow: var(--lift);
+  }
+  .install {
+    border-radius: 12px;
+    box-shadow: var(--lift);
+  }
+  .feature-list li {
+    border-radius: 12px;
+    box-shadow: var(--lift);
+    transition:
+      transform var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out);
+  }
+  .feature-list li:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--lift-hover);
+  }
+  .tags button {
+    border-radius: var(--radius-pill);
+  }
+
+  /* Controls: rounder, with a quiet lift on hover and a firm press. */
+  .btn {
+    border-radius: 10px;
+  }
+
+  /* The About band: the hero's drafting grid, faint, fading toward the text. */
+  .band {
+    position: relative;
+    isolation: isolate;
+  }
+  .band::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(oklch(100% 0 0 / 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(100% 0 0 / 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 70%);
+    mask-image: linear-gradient(to left, #000, transparent 70%);
+    pointer-events: none;
+  }
+}
+
+/* "Open this project": on hover or keyboard focus a card lifts, its edge takes the accent, the name
+   turns accent and "Full details" becomes a filled pill whose arrow runs ahead. The whole card is the
+   link, so every one of these says the same thing: click anywhere here. */
+@layer components {
+  .card__more {
+    align-self: flex-start;
+    padding: var(--space-2xs) var(--space-sm);
+    margin-inline-start: calc(-1 * var(--space-sm));
+    border-radius: var(--radius-pill);
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out);
+  }
+  .card h3 a,
+  .row h3 a {
+    transition: color var(--dur-short) var(--ease-out);
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--color-accent) 55%, var(--color-rule));
+    box-shadow:
+      var(--lift-hover),
+      0 0 0 3px color-mix(in oklab, var(--color-accent) 12%, transparent);
+  }
+  .card:hover h3 a,
+  .card:focus-within h3 a,
+  .row:hover h3 a,
+  .row:focus-within h3 a {
+    color: var(--color-accent);
+  }
+  .card:hover .card__more,
+  .card:focus-within .card__more,
+  .row:hover .card__more,
+  .row:focus-within .card__more {
+    transform: translateX(var(--space-sm));
+    background: var(--color-primary);
+    color: var(--color-primary-ink);
+    text-decoration: none;
+  }
+  .card:hover .card__more svg,
+  .card:focus-within .card__more svg,
+  .row:hover .card__more svg,
+  .row:focus-within .card__more svg {
+    transform: translateX(4px);
+  }
+  .row:hover,
+  .row:focus-within {
+    background: color-mix(in oklab, var(--color-accent) 5%, var(--color-cotton));
+  }
+  .card:active {
+    transform: translateY(-1px);
+    transition-duration: var(--dur-micro);
+  }
+}
+/* Footer: the company name drops in on a spring the first time the footer comes into view, then a
+   pixel-art bowl of soup is slapped on beside it like a die-cut sticker, and steam rises a few
+   times. Under reduced motion, or without script, both simply show (data-drop stays unset). */
+@layer components {
+  .site-footer__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-md) var(--space-xl);
+    min-width: 0;
+  }
+  .pixel-soup {
+    flex-shrink: 0;
+    width: clamp(88px, 8vw, 128px);
+    height: auto;
+    overflow: visible;
+    transform: rotate(-7deg);
+    /* A sticker: a white die-cut edge all round, and a soft shadow under it. */
+    filter: drop-shadow(3px 0 0 var(--sticker-edge)) drop-shadow(-3px 0 0 var(--sticker-edge))
+      drop-shadow(0 3px 0 var(--sticker-edge)) drop-shadow(0 -3px 0 var(--sticker-edge))
+      drop-shadow(0 10px 14px oklch(20% 0.02 60 / 0.25));
+  }
+  :root {
+    --sticker-edge: oklch(99.5% 0.003 80);
+  }
+  .px-steam {
+    fill: oklch(86% 0.01 75);
+  }
+  .px-spoon {
+    fill: oklch(70% 0.01 75);
+  }
+  .px-cream {
+    fill: oklch(94% 0.03 85);
+  }
+  .px-soup {
+    fill: oklch(78% 0.15 70);
+  }
+  .px-herb {
+    fill: oklch(58% 0.14 145);
+  }
+  .px-carrot {
+    fill: oklch(66% 0.18 45);
+  }
+  .px-bowl {
+    fill: var(--color-accent);
+  }
+  .px-shine {
+    fill: oklch(80% 0.1 40);
+  }
+  .px-base {
+    fill: color-mix(in oklab, var(--color-accent) 70%, black);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-footer[data-drop='waiting'] .site-footer__mast,
+    .site-footer[data-drop='waiting'] .pixel-soup {
+      opacity: 0;
+    }
+    .site-footer[data-drop='in'] .site-footer__mast {
+      animation: mast-drop 1.2s
+        linear(
+          0,
+          0.009,
+          0.035 2.1%,
+          0.141 4.4%,
+          0.723 12.9%,
+          0.938 16.7%,
+          1.017 19.4%,
+          1.077 22.6%,
+          1.088 25.2%,
+          1.074 28.4%,
+          1.017 35.4%,
+          0.994 39.6%,
+          0.985 44%,
+          0.996 56.5%,
+          1.001 63.4%,
+          1
+        )
+        both;
+    }
+    .site-footer[data-drop='in'] .pixel-soup {
+      animation: sticker-slap 0.7s
+        linear(
+          0,
+          0.009,
+          0.035 2.1%,
+          0.141 4.4%,
+          0.723 12.9%,
+          0.938 16.7%,
+          1.017 19.4%,
+          1.077 22.6%,
+          1.088 25.2%,
+          1.074 28.4%,
+          1.017 35.4%,
+          0.994 39.6%,
+          0.985 44%,
+          0.996 56.5%,
+          1.001 63.4%,
+          1
+        )
+        0.55s both;
+    }
+    .site-footer[data-drop='in'] .px-steam {
+      animation: steam-rise 1.5s var(--ease-out) calc(1.2s + var(--x) * 0.07s) 3 both;
+    }
+  }
+  @keyframes mast-drop {
+    from {
+      opacity: 0;
+      transform: translateY(-0.6em);
+    }
+    15% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes sticker-slap {
+    from {
+      opacity: 0;
+      transform: rotate(-20deg) scale(1.6);
+    }
+    20% {
+      opacity: 1;
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-7deg);
+    }
+  }
+  @keyframes steam-rise {
+    0% {
+      opacity: 0;
+      transform: translateY(1px);
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+/* A project's own image in the emblem's place: the same size, contained, with a little rounding. */
+@layer components {
+  .emblem--image {
+    object-fit: contain;
+    border-radius: 8px;
+  }
+}
+
+/* Typography: kerning and ligatures everywhere, headings set tight and even, reading text a little
+   larger with air between lines and a softer ink, status words in the body face instead of mono. */
+@layer components {
+  body {
+    font-kerning: normal;
+    font-feature-settings: 'kern', 'liga', 'calt';
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  h3 {
+    letter-spacing: -0.02em;
+  }
+  .hero__lead,
+  .lead {
+    font-weight: 450;
+    letter-spacing: -0.005em;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .card__summary,
+  .row__summary,
+  .prose p {
+    color: var(--color-ink-2);
+    line-height: 1.62;
+    letter-spacing: -0.003em;
+    text-wrap: pretty;
+  }
+  /* The About band is dark in both themes: its text keeps the band's own light ink. */
+  .band__text p {
+    color: color-mix(in oklab, var(--color-board-type) 86%, var(--color-board));
+    line-height: 1.62;
+    text-wrap: pretty;
+  }
+  .group__intro,
+  .project-hero__tagline,
+  .status-note {
+    letter-spacing: 0;
+  }
+  .stamp,
+  .tag {
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+  .group__count-n,
+  .figures dd {
+    font-feature-settings: 'tnum';
+  }
+}
+
+/* Reading sizes: nothing a visitor reads is under 14 px, running text is 17 px. */
+@layer components {
+  .card__summary,
+  .row__summary {
+    font-size: 1.0625rem;
+  }
+  .group__intro {
+    color: var(--color-ink-2);
+    font-size: 1rem;
+  }
+  .card__more,
+  .status-note,
+  .featured-mark {
+    font-size: var(--text-sm);
+  }
+  .group__count-word,
+  .platform__pause {
+    font-size: var(--text-xs);
+  }
+}
+
+/* Descriptions read like an editor set them: the first sentence is the lede, in full ink and a
+   heavier weight; the rest follows softer. On a project page the first paragraph of the long text
+   opens larger. */
+@layer components {
+  .lede {
+    color: var(--color-ink);
+    font-weight: 550;
+  }
+  .project-hero__summary .lede {
+    font-weight: 600;
+  }
+  .prose p:first-child {
+    color: var(--color-ink);
+    font-size: 1.25rem;
+    line-height: 1.55;
+  }
+}
+
+/* Card meta and the lede, final: the first sentence of a description stands as the card's own
+   subtitle; who it is for reads as a sentence; kind and relations are small labels. */
+@layer components {
+  .card__summary .lede,
+  .row__summary .lede,
+  .project-hero__summary .lede {
+    display: block;
+    margin-bottom: var(--space-xs);
+    color: var(--color-ink);
+    font-size: 1.1875rem;
+    font-weight: 550;
+    line-height: 1.38;
+    letter-spacing: -0.012em;
+  }
+  .project-hero__summary .lede {
+    font-size: 1.5rem;
+  }
+  .card__summary,
+  .row__summary {
+    font-size: 1rem;
+  }
+  .card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-top: var(--space-md);
+    border-top: var(--rule-hair) dashed var(--color-rule-2);
+  }
+  .for-line {
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .for-line__label {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+  .card__labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .card__labels li {
+    min-width: 0;
+    padding: var(--space-3xs) var(--space-sm);
+    border: var(--rule-hair) solid var(--color-rule-2);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    font-weight: 500;
+  }
+}
+
+/* The project page's facts, in the cards' terms: who it is for as a sentence, then each fact as a
+   small tile with its label above the value, the status with its colour. Values wrap, never cut. */
+@layer components {
+  .for-line--lead {
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  /* The status first, across the card, so its words and raw value never break; the rest two by two,
+     a last one alone across. */
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xs);
+    margin: 0;
+  }
+  .spec[data-tone],
+  .spec:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+  .spec {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xs);
+    min-width: 0;
+    padding: var(--space-sm) var(--space-md);
+    border: var(--rule-hair) solid var(--color-rule);
+    border-radius: 10px;
+    background: var(--color-paper-2);
+  }
+  .spec dt {
+    color: var(--color-muted);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .spec dd {
+    min-width: 0;
+    margin: 0;
+    color: var(--color-ink);
+    font-size: var(--text-sm);
+    font-weight: 550;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    font-feature-settings: 'tnum';
+  }
+  /* The status tile carries the status colour, as a square light before the words. */
+  .spec[data-tone] dd::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-inline-end: var(--space-xs);
+    border-radius: 1px;
+    background: var(--tone);
+    vertical-align: 0.1em;
+  }
+  .spec__code {
+    font-family: var(--font-outlier);
+    font-weight: 500;
+  }
+  /* The value as the data gives it, under the plain words. */
+  .fact-raw {
+    overflow-wrap: break-word;
+    display: block;
+    margin-top: var(--space-3xs);
+    color: var(--color-muted);
+    font-family: var(--font-outlier);
+    font-size: var(--text-xs);
+    font-weight: 400;
+  }
+}

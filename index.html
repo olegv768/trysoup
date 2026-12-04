@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Projects</title>
+    <meta name="description" content="Every project, what it does, who it is for and whether you can use it today." />
+    <!-- A real file: browsers ask for /favicon.ico on their own, and a 404 is a failed request. -->
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <!-- The one text face, fetched in parallel with the script instead of after the CSS is parsed. -->
+    <link rel="preload" href="/src/assets/fonts/GeneralSans-Variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+    <!-- Apply a stored light/dark choice before first paint, so the page never flashes the other mode. -->
+    <script>
+      try {
+        var mode = localStorage.getItem('mode');
+        if (mode === 'light' || mode === 'dark') document.documentElement.dataset.mode = mode;
+      } catch (error) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>This page needs JavaScript to show its projects.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
